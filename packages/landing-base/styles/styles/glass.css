@@ -1,0 +1,180 @@
+/*
+ * Estilo: Glassmorphism
+ *
+ * Todo va scopeado bajo [data-style="glass"] para que sumar otro estilo sea
+ * agregar un archivo hermano, sin tocar ni un componente.
+ *
+ * Reglas del efecto (base de datos de ui-ux-pro-max):
+ *   backdrop blur 10-20px · superficie translúcida 15-30% · borde 1px claro
+ *   fondo vivo obligatorio · contraste 4.5:1 verificado
+ */
+
+/* Las secciones son transparentes: el fondo decorativo tiene que atravesarlas. */
+[data-style='glass'] .section,
+[data-style='glass'] .proof,
+[data-style='glass'] .steps,
+[data-style='glass'] .features {
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+ * Superficies
+ *
+ * .card queda translúcida + borde luminoso pero SIN blur. El blur se opta
+ * explícitamente con .glass-blur, y sólo en unos pocos elementos: es el
+ * generador de jank número uno en Android de gama media, y una landing tiene
+ * 11+ tarjetas repetidas entre features, testimonios y FAQ.
+ * -------------------------------------------------------------------------- */
+
+[data-style='glass'] .card {
+  background: var(--glass-surface);
+  border: var(--border-w) solid var(--glass-border);
+  box-shadow: var(--shadow);
+}
+
+[data-style='glass'] .glass-blur {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+}
+
+/* Brillo sutil en el borde superior: simula la luz pegando en el canto del vidrio. */
+[data-style='glass'] .card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--c-text) 35%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+
+[data-style='glass'] .card {
+  position: relative;
+}
+
+[data-style='glass'] .icon-badge {
+  background: var(--glass-surface);
+  border: var(--border-w) solid var(--glass-border);
+  color: var(--c-text);
+}
+
+/* --------------------------------------------------------------------------
+ * Botones
+ * -------------------------------------------------------------------------- */
+
+/* El CTA principal queda sólido: es el elemento que más tiene que resaltar,
+   y el vidrio le bajaría el contraste justo donde no conviene. */
+[data-style='glass'] .btn {
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--c-primary) 35%, transparent);
+}
+
+[data-style='glass'] .btn-outline {
+  background: var(--glass-surface);
+  border-color: var(--glass-border);
+  color: var(--c-text);
+  box-shadow: none;
+}
+
+[data-style='glass'] .btn-outline:hover {
+  background: color-mix(in srgb, var(--c-text) 14%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+ * Detalles de sección
+ * -------------------------------------------------------------------------- */
+
+[data-style='glass'] .proof {
+  border-block: var(--border-w) solid var(--glass-border);
+  background: var(--glass-surface);
+}
+
+[data-style='glass'] .footer {
+  background: var(--glass-surface);
+  border-top: var(--border-w) solid var(--glass-border);
+}
+
+[data-style='glass'] .faq-item {
+  border-bottom-color: var(--glass-border);
+}
+
+[data-style='glass'] .step {
+  border-bottom-color: var(--glass-border);
+}
+
+[data-style='glass'] .plan-featured {
+  border-color: color-mix(in srgb, var(--c-primary) 70%, transparent);
+}
+
+/*
+ * El cierre (CtaSimple) es la única sección que trae fondo propio: se pinta
+ * de --c-primary y escribe con --c-on-primary. Acá arriba la volvimos
+ * transparente junto con el resto —el backdrop tiene que atravesarla— pero
+ * la tinta se quedaba: con un primary claro, --c-on-primary es casi negro, y
+ * eso terminaba en texto negro sobre el fondo oscuro del vidrio (1.4:1 con la
+ * paleta de client-vincent-cafe). Vuelve a la tinta normal de la página.
+ *
+ * El botón acompaña: sin la banda de color debajo, el relleno invertido de
+ * .cta-btn pierde el sentido —era para despegarse del primary— y encima
+ * deja el CTA más importante de la página en un gris apagado sobre vidrio.
+ * Sólo alcanza a CtaSimple: en CtaSplit el botón vive dentro de una tarjeta
+ * y el invertido ahí sí contrasta.
+ */
+[data-style='glass'] .cta {
+  color: var(--c-text);
+}
+
+[data-style='glass'] .cta .cta-btn {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  border-color: var(--c-primary);
+}
+
+[data-style='glass'] .cta .cta-hours-row {
+  border-bottom-color: var(--glass-border);
+}
+
+/* --------------------------------------------------------------------------
+ * Degradaciones
+ * -------------------------------------------------------------------------- */
+
+/*
+ * Sin backdrop-filter (Firefox con la flag apagada, navegadores viejos) el
+ * "vidrio" sería una capa translúcida sin desenfoque: el gradiente de atrás se
+ * ve nítido a través del texto y la legibilidad se cae. Superficie opaca.
+ */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-style='glass'] .card,
+  [data-style='glass'] .proof,
+  [data-style='glass'] .footer,
+  [data-style='glass'] .btn-outline,
+  [data-style='glass'] .icon-badge {
+    background: var(--glass-surface-solid);
+  }
+}
+
+/*
+ * prefers-reduced-transparency: hay gente que directamente no puede leer sobre
+ * fondos translúcidos. No es una preferencia estética, es de accesibilidad.
+ */
+@media (prefers-reduced-transparency: reduce) {
+  [data-style='glass'] .card,
+  [data-style='glass'] .proof,
+  [data-style='glass'] .footer,
+  [data-style='glass'] .btn-outline,
+  [data-style='glass'] .icon-badge {
+    background: var(--glass-surface-solid);
+  }
+
+  [data-style='glass'] .glass-blur {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  [data-style='glass'] .card::before {
+    display: none;
+  }
+}

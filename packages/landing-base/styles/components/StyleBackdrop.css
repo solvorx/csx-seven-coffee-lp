@@ -1,0 +1,116 @@
+/*
+ * El panel de gradiente va FIJO y a pantalla completa (inset: 0): cubre toda
+ * la ventana, sin margen que revele el color de página alrededor. Al ser
+ * fixed, tampoco se estira ni corta en una página larga — se queda pegado
+ * al viewport pase lo que pase con el scroll.
+ */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/*
+ * La malla: tres radial-gradient superpuestos con los stops del tema.
+ * Es lo que en la referencia hace que el mismo panel pase de rojo a púrpura
+ * a azul sin cortes visibles.
+ */
+.mesh {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, var(--grad-1), transparent 60%),
+    radial-gradient(ellipse 70% 70% at 80% 25%, var(--grad-3), transparent 62%),
+    radial-gradient(ellipse 90% 70% at 55% 85%, var(--grad-2), transparent 65%),
+    linear-gradient(160deg, var(--grad-2), var(--grad-3));
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.5;
+  will-change: transform;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  width: 26vw;
+  height: 26vw;
+  top: 8%;
+  left: 6%;
+  background: var(--grad-1);
+  animation-duration: 26s;
+}
+
+.blob-2 {
+  width: 20vw;
+  height: 20vw;
+  top: 55%;
+  left: 72%;
+  background: var(--grad-3);
+  animation-duration: 30s;
+  animation-delay: -6s;
+}
+
+.blob-3 {
+  width: 16vw;
+  height: 16vw;
+  top: 70%;
+  left: 18%;
+  background: var(--grad-2);
+  animation-duration: 24s;
+  animation-delay: -12s;
+}
+
+.blob-4 {
+  width: 14vw;
+  height: 14vw;
+  top: 12%;
+  left: 66%;
+  background: var(--c-primary);
+  opacity: 0.35;
+  animation-duration: 28s;
+  animation-delay: -3s;
+}
+
+.blob-5 {
+  width: 22vw;
+  height: 22vw;
+  top: 38%;
+  left: 42%;
+  background: var(--grad-1);
+  opacity: 0.3;
+  animation-duration: 32s;
+  animation-delay: -18s;
+}
+
+/* Deriva muy lenta y de poca amplitud: la idea es que el fondo respire,
+   no que se note que algo se mueve mientras alguien lee. */
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, -5%, 0) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}
+
+/* Con transparencia reducida el fondo compite con el texto: se aplaca. */
+@media (prefers-reduced-transparency: reduce) {
+  .blob {
+    display: none;
+  }
+
+  .mesh {
+    opacity: 0.55;
+  }
+}

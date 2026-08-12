@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-09T20:29:41Z",
+  "title": "Design System: Landings Component Foundry",
+  "extensions": {
+    "shadows": [
+      { "name": "glass-ambient", "value": "0 8px 32px rgb(0 0 0 / 0.18)", "purpose": "Shared card/section elevation for the glass style — diffuse and low, the glass floats rather than presses down." },
+      { "name": "clay-outer", "value": "10px 10px 24px color-mix(in srgb, var(--c-surface) 80%, black 16%), -8px -8px 20px color-mix(in srgb, var(--c-surface) 58%, white 50%)", "purpose": "Base lifted-surface shadow for clay cards, derived from --c-surface so it adapts to any pastel palette." },
+      { "name": "clay-inset", "value": "inset 2px 2px 3px color-mix(in srgb, white 45%, transparent), inset -2px -2px 4px color-mix(in srgb, black 14%, transparent)", "purpose": "Internal relief layered onto clay buttons/icon-badges to read as inflated plastilina." },
+      { "name": "minimal-none", "value": "none", "purpose": "Minimal style carries zero shadow by rule; separation comes from border + whitespace only." }
+    ],
+    "motion": [
+      { "name": "ease-reveal", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Scroll-reveal opacity/transform/blur transition, 700ms, applied by the .reveal / .reveal.is-visible pair." },
+      { "name": "ease-btn", "value": "ease", "purpose": "180ms transform/filter/box-shadow transition on .btn hover/active across all styles." }
+    ],
+    "breakpoints": [
+      { "name": "mobile-cta", "value": "30rem", "purpose": "Below this width .btn goes full-width — the easiest touch target to hit on a small screen." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button — Glass",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary CTA under the glass style: solid fill (never translucent, to protect contrast) with a colored glow shadow.",
+      "html": "<button class=\"ds-btn-glass\">Escribinos por WhatsApp</button>",
+      "css": ".ds-btn-glass { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.75rem 1.75rem; background: var(--c-primary); color: var(--c-on-primary); border: 1px solid var(--c-primary); border-radius: 24px; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 4px 16px color-mix(in srgb, var(--c-primary) 35%, transparent); transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease; } .ds-btn-glass:hover { filter: brightness(1.08); transform: translateY(-2px); } .ds-btn-glass:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 3px; }"
+    },
+    {
+      "name": "Button — Clay",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary CTA under the clay style: dual outer shadow for lift plus an inset pair for internal relief, so it reads inflated; presses inward on :active.",
+      "html": "<button class=\"ds-btn-clay\">Comprar ahora</button>",
+      "css": ".ds-btn-clay { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.75rem 1.75rem; background: var(--c-primary); color: var(--c-on-primary); border: none; border-radius: 28px; font-weight: 600; cursor: pointer; box-shadow: 8px 8px 18px color-mix(in srgb, var(--c-surface) 78%, black 18%), -6px -6px 14px color-mix(in srgb, var(--c-surface) 55%, white 55%), inset 2px 2px 3px color-mix(in srgb, white 45%, transparent), inset -2px -2px 4px color-mix(in srgb, black 14%, transparent); transition: transform 180ms ease, box-shadow 180ms ease; } .ds-btn-clay:active { transform: translateY(1px); box-shadow: inset 3px 3px 6px color-mix(in srgb, black 20%, transparent), inset -2px -2px 5px color-mix(in srgb, white 35%, transparent); } .ds-btn-clay:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 3px; }"
+    },
+    {
+      "name": "Button — Minimal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary CTA under the minimal style: no shadow, no lift on hover — only a quiet opacity dip, since the CTA is the single place minimal spends its one strong color.",
+      "html": "<button class=\"ds-btn-minimal\">Solicitar cotización</button>",
+      "css": ".ds-btn-minimal { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.75rem 1.75rem; background: var(--c-primary); color: var(--c-on-primary); border: 1px solid var(--c-primary); border-radius: 6px; font-weight: 600; cursor: pointer; transition: opacity 180ms ease; } .ds-btn-minimal:hover { opacity: 0.82; } .ds-btn-minimal:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 3px; }"
+    },
+    {
+      "name": "Card — Glass",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Translucent surface over the animated gradient backdrop, luminous 1px border, no blur by default (blur is opt-in via .glass-blur on a rationed few elements).",
+      "html": "<div class=\"ds-card-glass\"><div class=\"ds-icon-badge-glass\">★</div><p>Café de especialidad y talleres de arte.</p></div>",
+      "css": ".ds-card-glass { position: relative; background: color-mix(in srgb, var(--c-surface) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c-text) 28%, transparent); border-radius: 24px; box-shadow: 0 8px 32px rgb(0 0 0 / 0.18); padding: 1.5rem; color: var(--c-text); } .ds-icon-badge-glass { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 24px; background: color-mix(in srgb, var(--c-surface) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c-text) 28%, transparent); color: var(--c-text); margin-bottom: 1rem; }"
+    },
+    {
+      "name": "Card — Clay",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Solid surface, no border, dual color-mix shadow that lifts it like plastilina off the page.",
+      "html": "<div class=\"ds-card-clay\"><div class=\"ds-icon-badge-clay\">★</div><p>Espresso, filtrados y pastelería casera.</p></div>",
+      "css": ".ds-card-clay { background: var(--c-surface); border: none; border-radius: 28px; box-shadow: 10px 10px 24px color-mix(in srgb, var(--c-surface) 80%, black 16%), -8px -8px 20px color-mix(in srgb, var(--c-surface) 58%, white 50%); padding: 1.5rem; color: var(--c-text); } .ds-icon-badge-clay { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 28px; background: color-mix(in srgb, var(--c-primary) 22%, var(--c-surface)); color: var(--c-primary); box-shadow: 6px 6px 14px color-mix(in srgb, var(--c-surface) 76%, black 18%), -4px -4px 10px color-mix(in srgb, var(--c-surface) 55%, white 55%), inset 1px 1px 2px color-mix(in srgb, white 55%, transparent), inset -1px -1px 3px color-mix(in srgb, black 12%, transparent); margin-bottom: 1rem; }"
+    },
+    {
+      "name": "Card — Minimal",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat, bordered, no shadow — separation comes from the fine border and surrounding whitespace only.",
+      "html": "<div class=\"ds-card-minimal\"><div class=\"ds-icon-badge-minimal\">★</div><p>Insumos informáticos y componentes.</p></div>",
+      "css": ".ds-card-minimal { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 6px; box-shadow: none; padding: 1.5rem; color: var(--c-text); } .ds-icon-badge-minimal { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 6px; background: transparent; border: 1px solid var(--c-border); color: var(--c-text); margin-bottom: 1rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Component Foundry",
+    "overview": "One mold, many alloys. landing-base casts every client landing from the same fixed set of section components and the same nine shared classes. What changes per client is the alloy poured into that mold: a five-role color palette, one of ten curated Google Font pairs, a density setting, and which of three finish styles (glass, clay, minimal) the whole page is cast in. The AI generating a client site never touches markup or CSS; it only selects tokens from closed Zod enums, so nothing unrenderable, off-system, or illegibly-contrasted can reach production.",
+    "keyCharacteristics": [
+      "Structure is frozen (15 section components); only tokens vary.",
+      "Three finish styles, each committing to one elevation regime — never mixed within a style.",
+      "Geometry (radius, border, shadow, blur) belongs to the style, never to the AI's choice.",
+      "Contrast is audited by construction (npm run check), against the actual composited color, not the nominal one."
+    ],
+    "rules": [
+      { "name": "The Measured-Contrast Rule", "body": "--c-on-primary is never assumed white — it's chosen by comparing WCAG contrast of white vs. near-black against the actual primary hex.", "section": "colors" },
+      { "name": "The Worst-Stop Rule", "body": "auditContrast() composites a glass surface onto every gradient stop and reports the worst-case ratio, since the real backdrop changes across a single card.", "section": "colors" },
+      { "name": "The No-Free-Text Rule", "body": "The model picks a fontPairId, never a family string — an invented family would silently 404 against next/font/google.", "section": "typography" },
+      { "name": "The Blur-Is-Rationed Rule", "body": "backdrop-filter is opt-in per element and reserved for at most four elements per page — it's the top jank generator on mid-range Android.", "section": "elevation" },
+      { "name": "The Degradation-Is-Computed Rule", "body": "Without backdrop-filter support, or under prefers-reduced-transparency, glass surfaces switch to a color computed as the glass composited over the gradient's lightest stop, never a guessed fallback.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do compute --c-on-primary by measured contrast — never assume white text on a light primary.",
+      "Do audit glass surfaces against every gradient stop, not the nominal surface hex.",
+      "Do ration backdrop-filter to at most four elements per page.",
+      "Do keep every tap target ≥44px and every interactive element's :focus-visible outline visible.",
+      "Do respect prefers-reduced-motion and prefers-reduced-transparency with computed opaque fallbacks.",
+      "Do use only the closed SVG icon set — never emoji."
+    ],
+    "donts": [
+      "Don't let the AI choose radius, border width, shadow, or blur — those are locked to the style definition.",
+      "Don't use CSS Modules or scoped styles for shared classes — hashed selectors break the deterministic override cascade.",
+      "Don't invent a font family string — fontPairId is a closed enum resolved at build time.",
+      "Don't add a fourth backdrop-filter element to a glass page without removing one first."
+    ]
+  }
+}

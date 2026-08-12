@@ -1,0 +1,379 @@
+/*
+ * Fallback tokens. En cada cliente, este bloque se sobreescribe por
+ * app/assets/css/tokens.css, generado en build time desde client.json
+ * (ver el hook `build:before` en nuxt.config.ts).
+ */
+:root {
+  --c-bg: #ffffff;
+  --c-surface: #f5f5f5;
+  --c-primary: #111111;
+  --c-text: #111111;
+  --c-muted: #666666;
+  --c-on-primary: #ffffff;
+  --c-border: rgb(17 17 17 / 0.14);
+
+  --font-heading: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+
+  --radius: 8px;
+  --border-w: 1px;
+  --shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+  --space-section: 5rem;
+
+  /*
+   * Escala tipográfica fluida. clamp() evita tener que escribir un breakpoint
+   * por tamaño y garantiza que el cuerpo nunca baje de 1rem: por debajo de
+   * 16px iOS hace zoom automático al enfocar un input.
+   */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.5rem + 1.8vw, 2.75rem);
+  --text-4xl: clamp(2.25rem, 1.6rem + 3.2vw, 4rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* El scroll suave al ir a #contacto, pero sin marear a quien pidió menos movimiento. */
+  scroll-behavior: smooth;
+}
+
+/*
+ * El color de fondo vive en html, no en body. html es el elemento que
+ * establece el "canvas" de la página — su fondo se pinta antes que
+ * cualquier z-index negativo. Si body también pintara --c-bg, ese fondo
+ * (un bloque normal en el flujo) quedaría POR ENCIMA del backdrop fijo
+ * con z-index:-1 en el orden de apilamiento de CSS, tapándolo por
+ * completo. Es lo que le pasaba al fondo de gradiente del estilo glass:
+ * se calculaba bien pero nunca se veía.
+ */
+html {
+  background: var(--c-bg);
+}
+
+body {
+  margin: 0;
+  background: transparent;
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  /* Ninguna sección debe poder empujar el ancho del viewport. */
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  /* Evita que la última línea de un párrafo quede huérfana. */
+  text-wrap: pretty;
+}
+
+/*
+ * Foco visible. Nunca `outline: none` sin reemplazo: quien navega con teclado
+ * pierde por completo la referencia de dónde está parado.
+ */
+:where(a, button, summary, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--c-primary);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.section {
+  padding-block: var(--space-section);
+  padding-inline: 1.5rem;
+  /* Aire cuando se llega por un link del header. El header no es sticky, así
+     que alcanza con un respiro: no hay barra que tape el arranque. */
+  scroll-margin-top: 1.5rem;
+}
+
+/*
+ * Envoltorio que Landing.tsx pone alrededor de una sección para darle el
+ * ancla del header. No tiene caja propia a propósito — sólo lleva el id y el
+ * margen de scroll — para que la sección de adentro siga siendo la que manda
+ * en el layout.
+ */
+.section-anchor {
+  scroll-margin-top: 1.5rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.eyebrow {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-primary);
+  margin: 0 0 1rem;
+}
+
+.section-title {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  margin-bottom: 3rem;
+}
+
+.lead {
+  font-size: var(--text-lg);
+  color: var(--c-muted);
+}
+
+/*
+ * Botones. min-height 44px es el mínimo táctil de Apple HIG / Material:
+ * por debajo de eso el pulgar falla y la conversión se cae sola.
+ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.75rem;
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  border: var(--border-w) solid var(--c-primary);
+  border-radius: var(--radius);
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--c-primary);
+  border-color: var(--c-primary);
+}
+
+.btn-outline:hover {
+  background: color-mix(in srgb, var(--c-primary) 10%, transparent);
+}
+
+/* En mobile el CTA ocupa todo el ancho: es el objetivo táctil más fácil de acertar. */
+@media (max-width: 30rem) {
+  .btn {
+    width: 100%;
+  }
+}
+
+.card {
+  background: var(--c-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: var(--border-w) solid var(--c-border);
+}
+
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--c-primary) 14%, transparent);
+  color: var(--c-primary);
+  margin-bottom: 1.25rem;
+}
+
+/*
+ * Fondos y bordes por defecto de las secciones compartidas.
+ *
+ * A propósito NO viven en el <style scoped> de cada componente. Vue agrega un
+ * atributo [data-v-hash] a cada selector scoped, lo que sube su especificidad
+ * a la par de un override como `[data-style='glass'] .proof` — mismo peso,
+ * así que gana quien cargó último, y eso depende del orden en que Vite
+ * inyecta los chunks, no de una regla que se pueda razonar. Definiéndolos acá,
+ * con especificidad de una sola clase, un estilo con `[data-style='...']`
+ * siempre le gana de forma determinística, sin importar el orden de carga.
+ */
+.proof {
+  background: var(--c-surface);
+  border-block: var(--border-w) solid var(--c-border);
+}
+
+.features {
+  background: var(--c-bg);
+}
+
+.catalog {
+  background: var(--c-bg);
+}
+
+.steps {
+  background: var(--c-surface);
+}
+
+.footer {
+  background: var(--c-surface);
+  border-top: var(--border-w) solid var(--c-border);
+}
+
+.step {
+  border-bottom: var(--border-w) solid var(--c-border);
+}
+
+.faq-item {
+  border-bottom: var(--border-w) solid var(--c-border);
+}
+
+.plan-featured {
+  border-color: var(--c-primary);
+}
+
+/*
+ * Acentos de color por defecto. Mismo problema que los fondos de arriba:
+ * vivían como `color: var(--c-primary)` dentro de cada <style scoped>, con
+ * la misma especificidad (0,2,0) que un override de estilo — un empate que
+ * gana quien cargó último, no una regla razonable. Acá, con especificidad de
+ * una sola clase, cualquier estilo gana de forma determinística.
+ *
+ * Importa en concreto para "minimal": ese estilo reserva el color fuerte
+ * exclusivamente para el CTA (ver minimal.css) y necesita poder apagar
+ * estos acentos sin pelear con el componente.
+ */
+.hero-accent {
+  display: block;
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  color: var(--c-primary);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-top: 0.25rem;
+}
+
+.step-num,
+.proof-value,
+.stars,
+.faq-chevron,
+.plan-check {
+  color: var(--c-primary);
+}
+
+/*
+ * La regla de acento de la carta (ver MenuCategories.vue). Vive acá por lo
+ * mismo que .hero-accent, pero además con otra intención: es el gancho de
+ * marca de esa sección. Una barrita en el color primario es un default
+ * neutro; el cliente que tenga un elemento gráfico propio — una barra
+ * rayada, una filigrana — lo pone acá con una sola regla, sin tocar el
+ * componente ni pelearle a un selector scopeado.
+ */
+.menu-rule {
+  display: block;
+  width: 3.25rem;
+  height: 4px;
+  border-radius: 2px;
+  margin: 1rem auto 0;
+  background: var(--c-primary);
+}
+
+.menu-rule-lg {
+  width: 5rem;
+  margin-bottom: 1.25rem;
+}
+
+/*
+ * Revelado por scroll (blur + opacidad + transform). La clase .reveal la
+ * agrega en runtime app/plugins/scroll-reveal.client.ts — nunca vive en el
+ * markup de un componente — así que sin JS el contenido nace visible en su
+ * estado final, nunca atado a que el plugin corra.
+ *
+ * translateY chico (no 60-80px como en muchas libs): con clamp() tipográfico
+ * y contenedores angostos en mobile, un desplazamiento grande hace que el
+ * texto entre "desde abajo del todo" y se sienta más a tirón que a revelado.
+ */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(8px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/*
+ * Respeta prefers-reduced-motion. Para quien tiene desorden vestibular,
+ * el movimiento decorativo no es un detalle: puede provocar mareo real.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+
+  /* Insurance: el plugin de scroll-reveal ya no corre bajo reduced-motion y
+     nunca agrega .reveal, pero si algo cambia en el futuro, esto evita que
+     quede contenido atascado en opacity:0. */
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

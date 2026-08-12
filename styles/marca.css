@@ -1,0 +1,63 @@
+/*
+ * Marca Seven Coffee: lo que es de ESTE local y no del sistema.
+ *
+ * Se importa desde app/layout.tsx, después de theme.generated.css. Es el
+ * segundo nivel de personalización (ver AGENTS.md, "Personalizar un cliente"):
+ * el client.json no alcanza porque `fontPairId` es un PAR cerrado que define
+ * la tipografía de TODOS los títulos, y acá hay que cambiar una sola pieza.
+ *
+ * Todo va scopeado bajo [data-brand='seven-coffee'] — que layout.tsx escribe
+ * en el <html> — en vez de dejar los selectores pelados. Motivo: un selector
+ * pelado (.site-header-name) tendría exactamente la misma especificidad que el
+ * default de SiteHeader.css y el desempate quedaría en el orden de carga, que
+ * en App Router lo decide el grafo de módulos.
+ *
+ * Tampoco se scopea bajo [data-style='minimal']: eso ataría la identidad de
+ * Seven Coffee al estilo elegido y el nombre volvería a Playfair el día que se
+ * pruebe la landing en clay o glass.
+ */
+
+/*
+ * El nombre en el header, en la Bodoni del logo y en mayúsculas.
+ *
+ * El logo real es un emblema circular con "SEVEN COFFEE" grabado en una Didone
+ * de alto contraste. A 64px ese texto queda en ~6px y no se lee, así que el
+ * nombre va al lado — y si va al lado, tiene que ser la MISMA letra, o el
+ * header muestra dos tipografías distintas para la misma marca.
+ *
+ * Bodoni Moda se carga con next/font/google desde layout.tsx, igual que el par
+ * del tema: self-hosteada, sin request a fonts.googleapis.com y sin CLS.
+ */
+[data-brand='seven-coffee'] .site-header-name {
+  font-family: var(--font-marca), var(--font-heading), Georgia, serif;
+  text-transform: uppercase;
+
+  /*
+   * 600 y no el 800 del default. Una Didone tiene hairlines finísimas y acá
+   * van en crema sobre un fondo casi negro, donde el texto claro "florece" y
+   * engorda ópticamente: con 800 las mayúsculas se empastan. 600 sostiene el
+   * trazo fino sin que se corte.
+   *
+   * El eje `opsz` de Bodoni Moda queda en su default (11), pensado para texto:
+   * a este tamaño da hairlines más sólidas que un opsz alto, que es lo que
+   * conviene sobre oscuro. Por eso no se pide el eje en el loader.
+   */
+  font-weight: 600;
+
+  /*
+   * El default es -0.02em, pensado para caja baja. Las mayúsculas necesitan lo
+   * contrario: sin tracking positivo "SEVENCOFFEE" se lee como una sola
+   * palabra. El margen negativo compensa el espacio que el letter-spacing
+   * agrega DESPUÉS del último glifo, que si no descuadra el gap del flex.
+   */
+  letter-spacing: 0.11em;
+  margin-inline-end: -0.11em;
+
+  /*
+   * Más chico que el --text-3xl del default. Dos razones: las mayúsculas
+   * ocupan toda la altura de caja y leen más grandes al mismo font-size, y
+   * "SEVEN COFFEE" con tracking es bastante más ancho que "Seven Coffee" —
+   * a 375px competiría con el logo y el botón del menú por el mismo renglón.
+   */
+  font-size: clamp(1.15rem, 0.85rem + 1.3vw, 1.9rem);
+}

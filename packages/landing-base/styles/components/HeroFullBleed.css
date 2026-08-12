@@ -1,0 +1,63 @@
+.hero-full {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 80vh;
+  padding: 8rem 1.5rem 4rem;
+  color: #fff;
+  isolation: isolate;
+}
+
+.hero-bg,
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-scrim {
+  background: linear-gradient(to top, rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.35));
+}
+
+.hero-content {
+  max-width: 48rem;
+  margin-inline: 0;
+}
+
+.hero-eyebrow {
+  color: #fff;
+  opacity: 0.85;
+}
+
+/*
+ * Escopado bajo .hero-full a propósito: HeroCentered y HeroSplit también
+ * usan las clases .hero-title/.hero-sub/.proof-line, pero con reglas propias
+ * (tamaño 2xl en vez de 4xl, color: var(--c-muted) en vez de opacity sobre
+ * blanco). En el Vue original cada uno vivía aislado por el [data-v-hash]
+ * de <style scoped>; acá el CSS es global, así que hace falta un ancestro
+ * (.hero-full, el único de los tres heros que lo tiene) para que esta regla
+ * sólo alcance a ESTE componente y no se filtre a los otros dos ni al revés.
+ */
+.hero-full .hero-title {
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.hero-full .hero-sub {
+  font-size: var(--text-lg);
+  margin-bottom: 2.5rem;
+  opacity: 0.92;
+}
+
+.hero-full .proof-line {
+  margin-top: 1.25rem;
+  font-size: var(--text-sm);
+  opacity: 0.85;
+}

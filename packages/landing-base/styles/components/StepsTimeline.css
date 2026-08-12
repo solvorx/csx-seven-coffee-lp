@@ -1,0 +1,44 @@
+/* El background por defecto vive en base.css: ver el comentario ahí sobre
+   por qué no conviene declararlo en un style scoped. */
+
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+/* El border-bottom por defecto vive en base.css: ver el comentario ahí
+   sobre por qué no conviene declararlo en un style scoped. */
+.step {
+  display: flex;
+  gap: 1.5rem;
+  padding-block: 1.75rem;
+}
+
+.step:last-child {
+  border-bottom: none;
+}
+
+/* El color por defecto vive en base.css: ver el comentario ahí sobre por
+   qué no conviene declararlo en un style scoped. */
+.step-num {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 2.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  margin-bottom: 0.375rem;
+}
+
+.step-desc {
+  color: var(--c-muted);
+}

@@ -1,0 +1,43 @@
+/* El border-bottom por defecto vive en base.css: ver el comentario ahí
+   sobre por qué no conviene declararlo en un style scoped. */
+
+.faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  /* 44px de alto mínimo: el objetivo táctil no puede ser sólo el texto. */
+  min-height: 44px;
+  padding-block: 1.25rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-q::-webkit-details-marker {
+  display: none;
+}
+
+/* El color por defecto vive en base.css: ver el comentario ahí sobre por
+   qué no conviene declararlo en un style scoped. */
+.faq-chevron {
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(90deg);
+}
+
+.faq-a {
+  padding-bottom: 1.5rem;
+  color: var(--c-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-chevron {
+    transition: none;
+  }
+}

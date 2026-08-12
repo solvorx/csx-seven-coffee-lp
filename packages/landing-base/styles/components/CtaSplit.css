@@ -1,0 +1,58 @@
+.cta-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 2.5rem;
+}
+
+@media (min-width: 48rem) {
+  .cta-box {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3.5rem;
+  }
+}
+
+/*
+ * Escopado bajo .cta-box a propósito: CtaSimple también usa
+ * .cta-title/.cta-sub/.cta-btn, con reglas distintas (3xl centrado sobre el
+ * primary, en vez de 2xl alineado a la izquierda dentro de una tarjeta). En
+ * Vue cada uno vivía aislado por el [data-v-hash] de <style scoped>; acá el
+ * CSS es global, así que hace falta un ancestro (.cta-box, exclusivo de este
+ * componente) para que la regla no se filtre a CtaSimple ni al revés.
+ */
+.cta-box .cta-title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.cta-box .cta-sub {
+  color: var(--c-muted);
+}
+
+.cta-box .cta-btn {
+  flex-shrink: 0;
+}
+
+/*
+ * Dentro de la tarjeta el horario no está sobre el primary, así que vuelve a
+ * la divisoria neutra y se alinea a la izquierda con el resto del bloque de
+ * texto, sin el max-width centrado de la versión sobre color.
+ */
+.cta-box .cta-hours {
+  margin: 1.5rem 0 0;
+  max-width: 22rem;
+}
+
+.cta-box .cta-hours-row {
+  border-bottom-color: var(--c-border);
+}
+
+.cta-box .cta-hours-note {
+  text-align: left;
+  color: var(--c-muted);
+  opacity: 1;
+}

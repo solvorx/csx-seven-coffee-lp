@@ -1,0 +1,60 @@
+.hero-grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+/*
+ * El título arranca a escala moderada y la línea de acento salta a display.
+ * El contraste de tamaño entre las dos líneas es el gesto, no el color solo.
+ */
+.hero-title {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  line-height: 1.2;
+}
+
+/* .hero-accent por defecto vive en base.css: ver el comentario ahí sobre
+   por qué no conviene declararlo en un style scoped. */
+
+.hero-sub {
+  margin-bottom: 2.5rem;
+}
+
+.proof-line {
+  margin-top: 1.25rem;
+  font-size: var(--text-sm);
+  color: var(--c-muted);
+}
+
+/* El background por defecto lo aporta la clase compartida .card (ver la
+   plantilla): duplicarlo acá competiría en especificidad con el override
+   de cada estilo. Ver el comentario sobre esto en base.css. */
+.hero-media {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /*
+   * El SSR ya manda el <img> en el HTML inicial, así que el navegador
+   * intenta cargarlo ANTES de que Vue hidrate y pueda ocultrarlo con
+   * imageFailed — hay una ventana real donde se ve el ícono roto + alt
+   * de texto gigante si la imagen 404. color:transparent apaga ese texto
+   * durante esa ventana (el ícono roto en sí no se puede evitar sólo con
+   * CSS, pero el fondo neutro de .card ya lo disimula bastante).
+   */
+  color: transparent;
+}

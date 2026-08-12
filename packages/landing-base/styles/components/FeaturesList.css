@@ -1,0 +1,25 @@
+.list {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.row {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.row-icon {
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+.row-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.row-desc {
+  color: var(--c-muted);
+}

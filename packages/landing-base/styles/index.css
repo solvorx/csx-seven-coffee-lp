@@ -1,0 +1,40 @@
+/*
+ * Hoja única del layer: base + un archivo por componente, en un orden fijo.
+ *
+ * En Nuxt esto no hacía falta declararlo a mano: <style scoped> aislaba cada
+ * componente con [data-v-hash], así que el orden de carga nunca importaba
+ * para quién ganaba una regla. Acá los componentes perdieron ese scoping a
+ * propósito (ver el comentario en base.css sobre por qué los fondos y
+ * acentos compartidos viven con especificidad de una sola clase) — pero eso
+ * significa que dos reglas de igual especificidad ahora sí se desempatan por
+ * orden de aparición. Centralizar los imports acá, en vez de que cada
+ * componente importe su propio CSS, es lo que hace ese orden explícito y
+ * predecible en vez de depender del grafo de módulos que arme el bundler.
+ *
+ * base.css SIEMPRE va primero: define los tokens de fallback y las clases
+ * compartidas (.card, .btn, .hero-accent, .menu-rule...) con especificidad
+ * de una sola clase para que un override de estilo ([data-style='glass']
+ * .card) le gane sin pelear por orden de carga. Los estilos activos
+ * (glass/clay/minimal) no se importan acá: van en theme.generated.css,
+ * cargados DESPUÉS de este archivo (ver Landing.tsx / el layout de cada app).
+ */
+@import './base.css';
+
+@import './components/SiteHeader.css';
+@import './components/StyleBackdrop.css';
+@import './components/HeroCentered.css';
+@import './components/HeroSplit.css';
+@import './components/HeroFullBleed.css';
+@import './components/ProofBar.css';
+@import './components/FeaturesGrid.css';
+@import './components/FeaturesList.css';
+@import './components/StepsTimeline.css';
+@import './components/MenuCategories.css';
+@import './components/CatalogGrid.css';
+@import './components/GalleryGrid.css';
+@import './components/TestimonialsGrid.css';
+@import './components/PricingCards.css';
+@import './components/FaqAccordion.css';
+@import './components/CtaSimple.css';
+@import './components/CtaSplit.css';
+@import './components/FooterSimple.css';

@@ -1,0 +1,255 @@
+{
+  "theme": {
+    "style": "minimal",
+    "colors": {
+      "bg": "#0F0C0A",
+      "surface": "#1A1512",
+      "primary": "#C98F52",
+      "text": "#F4EDE3",
+      "muted": "#B3A392"
+    },
+    "fontPairId": "playfair-source",
+    "density": "airy",
+    "sections": [
+      {
+        "type": "hero.split",
+        "props": {
+          "eyebrow": "Café de especialidad · Fernando de la Mora",
+          "title": "El café que te hace parar",
+          "titleAccent": "siete minutos",
+          "subtitle": "Prensa francesa, V60, cold brew y espresso, servidos por baristas que te explican cada preparación. Con mbeju, medialunas y pastelería para acompañar.",
+          "ctaLabel": "Escribinos por WhatsApp",
+          "ctaHref": "https://wa.me/595994440883",
+          "proofLine": "5,0 en Google, con 43 opiniones y ninguna por debajo de 5 estrellas",
+          "image": "/hero-latte-art.jpg",
+          "imageAlt": "Un barista vierte leche texturizada sobre un espresso y dibuja una roseta en la taza"
+        }
+      },
+      {
+        "type": "proof.bar",
+        "props": {
+          "items": [
+            { "value": "5,0", "label": "puntaje en Google" },
+            { "value": "43", "label": "opiniones, todas de 5 estrellas" },
+            { "value": "2.095", "label": "seguidores en Instagram" },
+            { "value": "Gs. 20-40 mil", "label": "lo que gasta una persona" }
+          ]
+        }
+      },
+      {
+        "type": "features.grid",
+        "props": {
+          "title": "Por qué la gente vuelve",
+          "items": [
+            {
+              "icon": "coffee",
+              "title": "Café de especialidad, a tu manera",
+              "description": "Prensa francesa, V60 y un cold brew de extracción lenta de 24 horas, además de toda la línea de espresso. Si no sabés cuál pedir, te explicamos la diferencia antes de servirlo."
+            },
+            {
+              "icon": "flame",
+              "title": "Mbeju, medialunas y pastelería",
+              "description": "Mbeju de almidón con queso dambo, jamón o tres quesos. Mixtos en pan de masa madre, medialunas de manteca, carrot cake y pie de limón para acompañar."
+            },
+            {
+              "icon": "heart",
+              "title": "Piano en vivo y mesa tranquila",
+              "description": "Un salón para charlar sin apuro, con música de piano en vivo que a veces toca el mismo barista. Estacionamiento cómodo y tarjeta de fidelidad."
+            }
+          ]
+        }
+      },
+      {
+        "type": "menu.categories",
+        "props": {
+          "title": "Nuestra carta",
+          "subtitle": "Una selección de lo que más piden. En el local hay más.",
+          "note": "Precios tomados de nuestra carta de delivery en agosto de 2026; pueden variar. Consultanos por la línea de espresso: americano, latte, mocha y caramel macchiato.",
+          "categories": [
+            {
+              "name": "Café",
+              "items": [
+                { "name": "Prensa francesa", "description": "Mayor cuerpo en taza.", "price": "Gs. 25.000" },
+                { "name": "V60", "description": "Sabor equilibrado, cuerpo medio, 250 ml.", "price": "Gs. 25.000" },
+                { "name": "Cold brew 200 ml", "description": "Extraído en frío durante 24 horas, alto en cafeína.", "price": "Gs. 30.000" },
+                { "name": "Limonada de café", "description": "Espresso doble, miel de caña y agua tónica, bien frío.", "price": "Gs. 27.500" },
+                { "name": "Milkshake de café", "description": "Helado de crema americana con espresso doble.", "price": "Gs. 28.000" }
+              ]
+            },
+            {
+              "name": "Otras bebidas",
+              "items": [
+                { "name": "Matcha latte", "description": "Base de matcha puro con leche texturizada.", "price": "Gs. 25.000" },
+                { "name": "Chocolatada", "description": "Cacao 100%, syrup de chocolate y leche texturizada.", "price": "Gs. 22.000" },
+                { "name": "Soda italiana de frutos amarillos", "description": "Agua tónica, un toque de limón, mburucuyá y mango.", "price": "Gs. 15.000" },
+                { "name": "Soda italiana de arándanos rojos", "description": "Agua tónica con un toque de limón y arándanos.", "price": "Gs. 15.000" },
+                { "name": "Jugo de naranja", "description": "Vaso de 250 ml aprox.", "price": "Gs. 17.000" },
+                { "name": "Jugo de pomelo", "description": "Vaso de 250 ml aprox.", "price": "Gs. 17.000" }
+              ]
+            },
+            {
+              "name": "Combos",
+              "items": [
+                { "name": "Combo Ejecutivo", "description": "Americano + medialuna rellena de jamón y queso.", "price": "Gs. 28.000" },
+                { "name": "Combo Clásico", "description": "Latte + mixto tradicional.", "price": "Gs. 33.000" },
+                { "name": "Combo 7 Minutos", "description": "Mocha tradicional o blanco + brownie.", "price": "Gs. 33.000" },
+                { "name": "Combo Cookie and Caramel", "description": "Caramel macchiato + cookie a elección.", "price": "Gs. 33.000" },
+                { "name": "Dos medialunas + latte", "description": "Latte simple con dos medialunas pintadas con almíbar de vainilla.", "price": "Gs. 33.000" }
+              ]
+            },
+            {
+              "name": "Salados",
+              "items": [
+                { "name": "Mixto tradicional", "description": "Jamón y queso, un clásico.", "price": "Gs. 20.000" },
+                { "name": "Mixto especial", "description": "Pan de masa madre integral, doble jamón y doble queso.", "price": "Gs. 23.000" },
+                { "name": "Medialuna con jamón y queso", "price": "Gs. 18.000" },
+                { "name": "Mbeju tradicional", "description": "De almidón, el clásico para acompañar con café o cocido.", "price": "Gs. 20.000" },
+                { "name": "Mbeju 3 quesos", "description": "Almidón con queso azul, cuartirolo y dambo.", "price": "Gs. 28.000" },
+                { "name": "Cuñapé sin gluten 100 g", "description": "Bolitas de almidón de mandioca. Contiene huevo y leche.", "price": "Gs. 21.000" }
+              ]
+            },
+            {
+              "name": "Pastelería",
+              "items": [
+                { "name": "Medialuna simple", "description": "De manteca, con almíbar simple.", "price": "Gs. 12.000" },
+                { "name": "Caja de medialunas, 6 unidades", "description": "Para compartir, con almíbar extra.", "price": "Gs. 50.000" },
+                { "name": "Carrot cake", "description": "Sutil, cremosa y ligeramente especiada.", "price": "Gs. 35.000" },
+                { "name": "Pie de limón", "description": "Merengue italiano, masa quebrada y crema de limón.", "price": "Gs. 30.000" },
+                { "name": "Postre red velvet", "description": "Con un toque de queso crema y cacao.", "price": "Gs. 25.000" },
+                { "name": "Brownie de avena, sin azúcar", "description": "Chocolate belga sin azúcar, manteca y avena sin gluten.", "price": "Gs. 24.000" }
+              ]
+            },
+            {
+              "name": "Para llevar a casa",
+              "items": [
+                { "name": "Antillas 250 g, Noche Intensa", "description": "Café en granos.", "price": "Gs. 100.000" },
+                { "name": "Antillas 250 g, Tarde Dulce", "description": "Café en granos.", "price": "Gs. 100.000" },
+                { "name": "Frospresso Antillas, 6 unidades", "description": "Espresso concentrado, sellado y calibrado, listo para tomar.", "price": "Gs. 67.000" },
+                { "name": "Chocoteja artesanal", "description": "Clásica con dulce de leche y nueces pecanas, o rellena de oreo.", "price": "Gs. 9.000" }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "gallery.grid",
+        "props": {
+          "title": "Lo que sale de la barra",
+          "images": [
+            {
+              "src": "/gallery-espresso.jpg",
+              "alt": "Doble chorro de espresso cayendo desde el portafiltro a una taza blanca"
+            },
+            {
+              "src": "/gallery-mixtos.jpg",
+              "alt": "Sándwiches mixtos tostados apilados en una tabla de madera, con queso fundido por encima"
+            },
+            {
+              "src": "/gallery-brookies.jpg",
+              "alt": "Un capuchino con arte latte junto a un plato de brookies sobre una mesa de madera"
+            }
+          ]
+        }
+      },
+      {
+        "type": "testimonials.grid",
+        "props": {
+          "title": "Lo que dicen en Google",
+          "items": [
+            {
+              "quote": "Ofrecen café de especialidad con varios tipos de preparaciones. Probé el matcha latte y el espresso tonic. El ambiente es acogedor y el servicio impecable, además, aclaran las dudas que tengas al explicarte el proceso de elaboración del café que pediste.",
+              "name": "Kathia Shirakawa",
+              "role": "Opinión en Google",
+              "rating": 5
+            },
+            {
+              "quote": "Excelente lugar para tomarse un café, charlar tranquilamente y comer algo sabroso. Todo lo que pedimos estuvo sabrosísimo, incluso mi pareja que es fanático del café, me comentó que no había probado un expreso tan bien hecho en asunción",
+              "name": "neibel alvarez",
+              "role": "Opinión en Google",
+              "rating": 5
+            },
+            {
+              "quote": "Una de las cafeterías más buenas que puedas encontrar en Fernando de la Mora, te llevas un buen recuerdo cuando toca el piano el mismo barista, además que recomiendo totalmente la preparación de sus cafés, mas otra vez el sándwich pita y el mixto con queso azul.",
+              "name": "Legendhre",
+              "role": "Opinión en Google",
+              "rating": 5
+            }
+          ]
+        }
+      },
+      {
+        "type": "faq.accordion",
+        "props": {
+          "title": "Preguntas frecuentes",
+          "items": [
+            {
+              "question": "¿Qué métodos de preparación tienen?",
+              "answer": "Prensa francesa, V60 y cold brew con 24 horas de extracción en frío, además de toda la línea de espresso: americano, latte, mocha y caramel macchiato. Si no sabés cuál elegir, contanos qué café te gusta y te explicamos la diferencia antes de servirlo."
+            },
+            {
+              "question": "¿Cuánto se gasta por persona?",
+              "answer": "Google estima entre Gs. 20.000 y Gs. 40.000 por persona, y coincide con nuestra carta: un café filtrado ronda los Gs. 25.000 y los combos de café con algo salado o dulce van de Gs. 28.000 a Gs. 33.000."
+            },
+            {
+              "question": "¿Es cierto lo del piano?",
+              "answer": "Sí, hay piano en el salón, y más de una opinión en Google cuenta que lo toca el mismo barista. No tiene horario fijo: si venís por la música, escribinos antes y te contamos cómo viene el día."
+            },
+            {
+              "question": "¿Hacen delivery o puedo retirar el pedido?",
+              "answer": "Las dos cosas. Estamos en PedidosYa con la carta completa y también podés retirar tu pedido en la puerta. Si preferís coordinarlo con nosotros, escribinos por WhatsApp."
+            },
+            {
+              "question": "¿Tienen opciones sin gluten o sin azúcar?",
+              "answer": "El cuñapé es a base de almidón de mandioca, sin gluten (Gs. 21.000), aunque contiene huevo y leche. El brownie va sin azúcar, con chocolate belga y avena sin gluten (Gs. 24.000)."
+            },
+            {
+              "question": "¿Se puede estacionar cerca?",
+              "answer": "Sí. Estamos sobre India 1342, en Fernando de la Mora, y varias opiniones en Google destacan lo cómodo que resulta estacionar acá."
+            }
+          ]
+        }
+      },
+      {
+        "type": "cta.simple",
+        "props": {
+          "title": "Te esperamos en India 1342",
+          "subtitle": "Estamos en Fernando de la Mora. Podés quedarte en el salón, retirar tu pedido en la puerta o pedirlo a domicilio.",
+          "ctaLabel": "Escribinos por WhatsApp",
+          "ctaHref": "https://wa.me/595994440883",
+          "hours": [
+            { "day": "Lunes", "time": "9:00 – 20:00" },
+            { "day": "Martes", "time": "9:00 – 20:00" },
+            { "day": "Miércoles", "time": "9:00 – 20:00" },
+            { "day": "Jueves", "time": "9:00 – 20:00" },
+            { "day": "Viernes", "time": "9:00 – 20:00" },
+            { "day": "Sábado", "time": "9:00 – 20:00" },
+            { "day": "Domingo", "time": "15:00 – 20:00" }
+          ],
+          "hoursNote": "Los horarios pueden variar en feriados. Si venís desde lejos, escribinos y te confirmamos."
+        }
+      },
+      {
+        "type": "footer.simple",
+        "props": {
+          "businessName": "Seven Coffee",
+          "phone": "0994 440883",
+          "address": "India 1342, Fernando de la Mora, Paraguay"
+        }
+      }
+    ]
+  },
+  "seo": {
+    "title": "Seven Coffee — Café de especialidad en Fernando de la Mora",
+    "description": "Café de especialidad en Fernando de la Mora: prensa francesa, V60, cold brew, mbeju y pastelería. 5,0 en Google con 43 opiniones. Abrimos todos los días."
+  },
+  "business": {
+    "name": "Seven Coffee",
+    "phone": "0994 440883",
+    "address": "India 1342, Fernando de la Mora, Paraguay",
+    "logo": "/logo.png",
+    "social": {
+      "network": "instagram",
+      "href": "https://www.instagram.com/sevencoffee_7/"
+    }
+  }
+}

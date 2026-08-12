@@ -1,0 +1,163 @@
+.site-header {
+  padding-block: 2rem;
+  /*
+   * El mismo gutter que `.section`. Sin esto la marca arranca pegada al borde
+   * del viewport y desalineada con todo el contenido de abajo, que sí tiene
+   * 1.5rem: con un nombre corto pasa desapercibido, con uno largo o con la
+   * nav a la derecha se ve enseguida.
+   */
+  padding-inline: 1.5rem;
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  /* Con nav, marca a la izquierda y links a la derecha; sin nav el
+     space-between no tiene efecto porque hay un solo hijo. */
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/*
+ * El botón sólo existe en mobile — `display: none` por defecto, mostrado en
+ * la media query de acá abajo. Nunca se desmonta (mismo componente sirve los
+ * dos anchos), así que ocultarlo por CSS y no por JS evita un parpadeo si el
+ * layout corre antes de que React hidrate.
+ */
+.site-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--c-text);
+  cursor: pointer;
+}
+
+.site-nav-toggle:hover {
+  background: color-mix(in srgb, var(--c-text) 8%, transparent);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  /*
+   * Envuelve en vez de scrollear: con cinco secciones más la red no entran
+   * en una línea. Una nav con scroll horizontal esconde ítems sin avisar;
+   * una que baja a dos líneas los muestra todos. Sigue siendo la regla
+   * arriba de 48rem — abajo de eso la nav entera vive detrás del botón de
+   * acá arriba (ver la media query al final del archivo).
+   */
+  flex-wrap: wrap;
+}
+
+/* El icono de la red va pegado a su nombre, no separado por el gap de la nav. */
+.site-nav-social {
+  gap: 0.4rem;
+}
+
+/*
+ * Estado activo por peso y subrayado, no por color: un acento en
+ * --c-primary acá sería piel y un estilo no podría apagarlo sin pelear por
+ * orden de carga (invariante 2). Además el resaltado cuelga de
+ * [aria-current], así que lo que ve el ojo y lo que anuncia el lector de
+ * pantalla no se pueden desincronizar.
+ */
+.site-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--c-muted);
+  text-decoration: none;
+}
+
+.site-nav-link:hover {
+  color: var(--c-text);
+}
+
+.site-nav-link[aria-current='page'] {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+
+.site-header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--c-text);
+  text-decoration: none;
+  /* El logo entero es el link; con el logo a 64px ya supera el mínimo
+     táctil de 44px por su cuenta, pero se deja explícito igual. */
+  min-height: 44px;
+}
+
+.site-header-logo {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.site-header-name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--text-3xl);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/*
+ * Debajo de 48rem (el mismo corte que usan hero-grid y cta-box) la nav se
+ * mueve detrás del botón: en un teléfono, cuatro o cinco links en una fila
+ * no entran, y la fila de más que se armaba antes (`flex-wrap` puro) le
+ * agregaba 3rem+ de alto al header antes de que empezara el hero.
+ *
+ * El panel se abre como una segunda fila del mismo `.site-header-inner`
+ * (`flex-basis: 100%` lo fuerza a saltar de línea) — no un overlay aparte,
+ * así que no hace falta position:fixed ni bloquear el scroll del body.
+ */
+@media (max-width: 47.9375rem) {
+  .site-nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: var(--border-w) solid var(--c-border);
+  }
+
+  .site-nav[data-open='true'] {
+    display: flex;
+  }
+
+  .site-nav-link {
+    width: 100%;
+  }
+
+  /*
+   * Con la lista en columna, el borde de foco/hover de cada link necesita
+   * ancho completo para leerse como una fila de menú y no como una palabra
+   * suelta con un halo alrededor.
+   */
+  .site-nav-social {
+    justify-content: flex-start;
+  }
+}

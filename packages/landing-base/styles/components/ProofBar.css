@@ -1,0 +1,39 @@
+/* El background y el border-block por defecto viven en base.css: ver el
+   comentario ahí sobre por qué no conviene declararlos en un style scoped. */
+.proof {
+  padding-block: 2.5rem;
+  padding-inline: 1.5rem;
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 1rem;
+  text-align: center;
+}
+
+/*
+ * En el Vue original, `repeat(v-bind('items.length'), 1fr)` compilaba a una
+ * custom property inyectada por instancia. Acá el componente pone
+ * --proof-cols inline (ver ProofBar.tsx) y esta regla sólo la consume.
+ */
+@media (min-width: 48rem) {
+  .proof-grid {
+    grid-template-columns: repeat(var(--proof-cols, 1), 1fr);
+  }
+}
+
+/* El color por defecto vive en base.css: ver el comentario ahí sobre por
+   qué no conviene declararlo en un style scoped. */
+.proof-value {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.proof-label {
+  margin-top: 0.375rem;
+  font-size: var(--text-sm);
+  color: var(--c-muted);
+}

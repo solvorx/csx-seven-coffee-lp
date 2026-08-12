@@ -1,0 +1,145 @@
+.gallery-title {
+  text-align: center;
+}
+
+/*
+ * auto-fit en vez de un número fijo de columnas: la sección puede traer 3
+ * fotos o 7 según lo que el cliente tenga disponible, y con un conteo fijo
+ * (por ejemplo repeat(4, 1fr) con 3 fotos) sobra una columna vacía y el
+ * truco de "la primera y la última ocupan el doble" deja un hueco. Así se
+ * acomoda solo sin importar cuántas haya.
+ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+}
+
+.gallery-item {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--c-surface);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Ver el comentario sobre esto en HeroSplit.vue. */
+  color: transparent;
+}
+
+/*
+ * El botón ocupa toda la tarjeta y no le agrega estilo propio -- .gallery-item
+ * ya trae radius/overflow/aspect-ratio, así que acá sólo se resetea el cromo
+ * nativo de <button> y se deja pasar el tamaño hacia la imagen de adentro.
+ */
+.gallery-trigger {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.gallery-trigger img {
+  transition: transform 300ms ease;
+}
+
+.gallery-trigger:hover img,
+.gallery-trigger:focus-visible img {
+  transform: scale(1.04);
+}
+
+/* --------------------------------------------------------------------------
+ * Lightbox
+ *
+ * Fondo oscuro fijo y opaco a propósito, no el .glass-blur del estilo: acá
+ * lo que importa es que la foto se lea grande, no que el overlay combine
+ * con la paleta de cada cliente -- por eso nada de esta sección toca --c-*
+ * salvo el radius (geometría, no color) y el foco, que ya hereda el color
+ * de marca del anillo global.
+ * -------------------------------------------------------------------------- */
+
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgb(0 0 0 / 0.88);
+  animation: gallery-lightbox-in 200ms ease;
+}
+
+@keyframes gallery-lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.gallery-lightbox-img {
+  display: block;
+  max-width: min(90vw, 60rem);
+  max-height: 85vh;
+  border-radius: var(--radius);
+  object-fit: contain;
+  /* Ver el comentario sobre esto en HeroSplit.vue. */
+  color: transparent;
+}
+
+/*
+ * Los tres botones (cerrar, anterior, siguiente) van con position:absolute
+ * clavados a las esquinas/bordes del propio overlay -- que ya es
+ * position:fixed a pantalla completa -- así que quedan siempre dentro del
+ * viewport sin importar el tamaño o el aspect-ratio de la foto de turno.
+ * Superpuestos al borde de la imagen es el lugar esperado para flechas de
+ * lightbox (mismo patrón que cualquier visor de fotos), no un defecto.
+ */
+.gallery-lightbox-close,
+.gallery-lightbox-nav {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  cursor: pointer;
+}
+
+.gallery-lightbox-close:hover,
+.gallery-lightbox-nav:hover {
+  background: rgb(255 255 255 / 0.26);
+}
+
+.gallery-lightbox-close {
+  top: 1rem;
+  right: 1rem;
+}
+
+.gallery-lightbox-prev {
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+}
+
+.gallery-lightbox-next {
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+}

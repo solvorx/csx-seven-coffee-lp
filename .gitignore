@@ -1,0 +1,6 @@
+.next
+out
+node_modules
+app/theme.generated.css
+app/fonts.generated.ts
+next-env.d.ts

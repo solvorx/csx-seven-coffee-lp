@@ -1,0 +1,118 @@
+.menu-header {
+  text-align: center;
+  max-width: 42rem;
+  margin: 0 auto 3rem;
+}
+
+/*
+ * .menu-rule / .menu-rule-lg no están acá a propósito: viven en base.css
+ * porque son el gancho de marca de esta sección y un selector scopeado
+ * (que suma [data-v-hash] a la especificidad) empataría con el override
+ * del cliente y ganaría el que cargue último. Ver la nota en base.css.
+ */
+
+.menu-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+/*
+ * Dos columnas como máximo, aunque haya espacio para tres: con tres, el
+ * nombre del plato y el precio se pelean el ancho y la línea punteada queda
+ * reducida a dos puntos. Una carta se lee mejor en filas largas.
+ */
+@media (min-width: 48rem) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.menu-category {
+  padding: 2rem 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .menu-category {
+    padding: 2.25rem 2rem;
+  }
+}
+
+.menu-category-head {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+/*
+ * Caja fija con contain en vez de alto libre: las ilustraciones vienen con
+ * proporciones muy distintas (un sándwich es casi el doble de ancho que
+ * alto, una cafetera al revés) y sin acotar las dos dimensiones cada
+ * categoría pesaría visualmente distinto.
+ */
+.menu-category-icon {
+  display: block;
+  width: 6.5rem;
+  height: 4.25rem;
+  object-fit: contain;
+  margin: 0 auto 1rem;
+  /* Ver el comentario sobre esto en HeroSplit.vue. */
+  color: transparent;
+}
+
+.menu-category-name {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.menu-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.125rem;
+}
+
+.menu-item-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.menu-item-name {
+  font-weight: 600;
+}
+
+.menu-item-leader {
+  flex: 1;
+  border-bottom: 1px dotted var(--c-border);
+  transform: translateY(-0.3em);
+  /* Sin esto el trazo punteado a veces queda pegado al texto en algunos
+     navegadores cuando el nombre es corto. */
+  min-width: 1rem;
+}
+
+/*
+ * Precio en la misma tinta y peso que el nombre, como en una carta impresa:
+ * es un dato que se busca activamente, no una nota al margen.
+ */
+.menu-item-price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.menu-item-desc {
+  margin-top: 0.25rem;
+  font-size: var(--text-sm);
+  color: var(--c-muted);
+  max-width: 32rem;
+}
+
+.menu-note {
+  margin-top: 2.5rem;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--c-muted);
+}

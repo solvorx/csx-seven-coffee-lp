@@ -1,0 +1,96 @@
+/*
+ * Estilo: Claymorphism
+ *
+ * Todo va scopeado bajo [data-style="clay"] para que sumar otro estilo sea
+ * agregar un archivo hermano, sin tocar ni un componente.
+ *
+ * Reglas del efecto:
+ *   esquinas muy redondeadas · sombra doble (clara arriba-izq, oscura
+ *   abajo-der) que eleva · relieve interno en botones e íconos · paleta
+ *   pastel/vibrante · sin bordes duros, la profundidad la da la sombra
+ *
+ * .card ya recibe la sombra dual de elevación vía --shadow (ver
+ * schema/styles.ts) porque base.css la aplica de forma genérica. Acá sólo se
+ * agrega lo que ese token único no puede expresar: el relieve INTERNO
+ * (inset) que hace que botones e íconos se vean inflados como plastilina,
+ * y el estado "presionado" al hacer click.
+ */
+
+/* Las bandas de sección también flotan: sombra arriba y abajo, sin offset
+   horizontal porque son de ancho completo (un shadow diagonal se vería
+   cortado contra el borde de la ventana). */
+[data-style='clay'] .proof,
+[data-style='clay'] .footer {
+  box-shadow:
+    0 10px 22px color-mix(in srgb, var(--c-surface) 78%, black 16%),
+    0 -8px 18px color-mix(in srgb, var(--c-surface) 58%, white 50%);
+}
+
+/* --------------------------------------------------------------------------
+ * Relieve interno: íconos y botones
+ * -------------------------------------------------------------------------- */
+
+[data-style='clay'] .icon-badge {
+  background: color-mix(in srgb, var(--c-primary) 22%, var(--c-surface));
+  box-shadow:
+    6px 6px 14px color-mix(in srgb, var(--c-surface) 76%, black 18%),
+    -4px -4px 10px color-mix(in srgb, var(--c-surface) 55%, white 55%),
+    inset 1px 1px 2px color-mix(in srgb, white 55%, transparent),
+    inset -1px -1px 3px color-mix(in srgb, black 12%, transparent);
+}
+
+[data-style='clay'] .btn {
+  box-shadow:
+    8px 8px 18px color-mix(in srgb, var(--c-surface) 78%, black 18%),
+    -6px -6px 14px color-mix(in srgb, var(--c-surface) 55%, white 55%),
+    inset 2px 2px 3px color-mix(in srgb, white 45%, transparent),
+    inset -2px -2px 4px color-mix(in srgb, black 14%, transparent);
+}
+
+/*
+ * Al presionar, la plastilina se hunde: la sombra exterior casi desaparece y
+ * el relieve interno se invierte (oscuro donde antes era claro). El
+ * translateY suma el gesto físico de "empujar hacia adentro".
+ */
+[data-style='clay'] .btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 3px 3px 6px color-mix(in srgb, black 20%, transparent),
+    inset -2px -2px 5px color-mix(in srgb, white 35%, transparent);
+}
+
+/* El botón secundario nace "hundido": diferencia visualmente la acción
+   principal (que sobresale) de la secundaria (que descansa al ras). */
+[data-style='clay'] .btn-outline {
+  background: var(--c-surface);
+  border: none;
+  color: var(--c-primary);
+  box-shadow:
+    inset 4px 4px 8px color-mix(in srgb, var(--c-surface) 74%, black 20%),
+    inset -4px -4px 8px color-mix(in srgb, var(--c-surface) 55%, white 55%);
+}
+
+[data-style='clay'] .btn-outline:hover {
+  box-shadow:
+    inset 2px 2px 5px color-mix(in srgb, var(--c-surface) 74%, black 20%),
+    inset -2px -2px 5px color-mix(in srgb, var(--c-surface) 55%, white 55%);
+}
+
+/* Sin borde (--border-w es 0 en clay), así que el plan destacado se marca
+   con un anillo de color simulado por box-shadow en vez de border-color. */
+[data-style='clay'] .plan-featured {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--c-primary) 55%, transparent),
+    10px 10px 24px color-mix(in srgb, var(--c-surface) 80%, black 16%),
+    -8px -8px 20px color-mix(in srgb, var(--c-surface) 58%, white 50%);
+}
+
+/*
+ * prefers-reduced-motion: el gesto de "empujar" al presionar es movimiento,
+ * no sólo color. Sin esto, quien lo pidió apagado igual ve el salto de 1px.
+ */
+@media (prefers-reduced-motion: reduce) {
+  [data-style='clay'] .btn:active {
+    transform: none;
+  }
+}

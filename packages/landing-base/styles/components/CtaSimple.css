@@ -1,0 +1,90 @@
+.cta {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  text-align: center;
+}
+
+.cta-title {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.cta-sub {
+  font-size: var(--text-lg);
+  margin-bottom: 2.5rem;
+  opacity: 0.9;
+}
+
+/* Invierte el botón: sobre el primary, el CTA tiene que salirse del fondo. */
+.cta-btn {
+  background: var(--c-on-primary);
+  color: var(--c-primary);
+  border-color: var(--c-on-primary);
+}
+
+/*
+ * Horarios del cierre. Todo lo de abajo es aditivo: no toca .cta-sub ni
+ * .cta-title, así que los clientes que cierran sin horario renderizan igual
+ * que antes. El bloque se apoya en el margen que .cta-sub ya trae.
+ */
+.cta-hours {
+  max-width: 26rem;
+  margin: 0 auto 2.5rem;
+  /* La tabla se lee alineada a los bordes aunque la sección esté centrada:
+     un día y su horario son dos columnas, no una frase centrada. */
+  text-align: left;
+}
+
+.cta-hours-list {
+  margin: 0;
+}
+
+/*
+ * La divisoria va acá y no en base.css porque depende de --c-on-primary:
+ * --c-border se deriva de la tinta del texto y sobre el primary desaparece.
+ * Mismo motivo por el que .cta-btn se invierte en este archivo.
+ */
+.cta-hours-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.7rem;
+  border-bottom: var(--border-w) solid
+    color-mix(in srgb, var(--c-on-primary) 28%, transparent);
+}
+
+.cta-hours-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.cta-hours-day {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+/*
+ * tabular-nums para que los horarios formen columna: sin esto el "1" es más
+ * angosto que el resto de los dígitos y los ":00" quedan en diagonal. Mismo
+ * criterio que .menu-item-price.
+ */
+.cta-hours-time {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/*
+ * Sin opacity a propósito. `auditContrast()` garantiza --c-on-primary contra
+ * --c-primary a 4.5:1, pero esa garantía se pierde en cuanto se atenúa el
+ * texto: sobre el bronce de client-lina, un 0.85 da 4.44:1 y un 0.9 da 4.77:1,
+ * y en un cliente cuyo par ya venga justo en 4.5 hasta el 0.9 lo hunde. La
+ * jerarquía acá la hace el tamaño, que no toca el contraste.
+ */
+.cta-hours-note {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: var(--text-sm);
+}

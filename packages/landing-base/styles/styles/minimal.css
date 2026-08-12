@@ -1,0 +1,79 @@
+/*
+ * Estilo: Minimalismo
+ *
+ * Todo va scopeado bajo [data-style="minimal"] para que sumar otro estilo sea
+ * agregar un archivo hermano, sin tocar ni un componente.
+ *
+ * Principio rector: "menos adornos, más jerarquía por tamaño y espacio".
+ * .card/.btn ya salen bien de los tokens genéricos en base.css (radius 6px,
+ * sin sombra, borde fino) — acá sólo se toca lo que esos tokens no alcanzan
+ * a expresar: apagar los acentos de color secundarios para que el único
+ * color fuerte de la página sea el CTA, y aquietar interacciones.
+ */
+
+/*
+ * El eyebrow por defecto usa --c-primary (ver base.css). Acá se apaga a
+ * muted: "reservá un color fuerte sólo para las llamadas a la acción
+ * importantes" — un eyebrow no es un CTA.
+ */
+[data-style='minimal'] .eyebrow {
+  color: var(--c-muted);
+}
+
+/*
+ * El acento del título en el resto de los estilos es grande y en color
+ * (ver --text-4xl + --c-primary en base.css) — un gesto "loud". Acá el
+ * contraste lo da la cursiva y el peso, no el tamaño ni el color: mismo
+ * tamaño que la primera línea del título, tinta neutra.
+ */
+[data-style='minimal'] .hero-accent {
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: normal;
+  color: var(--c-text);
+}
+
+/* Números y marcas secundarias: tinta neutra, no el color de marca. */
+[data-style='minimal'] .step-num,
+[data-style='minimal'] .proof-value,
+[data-style='minimal'] .stars,
+[data-style='minimal'] .faq-chevron,
+[data-style='minimal'] .plan-check {
+  color: var(--c-text);
+}
+
+/*
+ * Los icon-badge en el resto de los estilos son círculos rellenos con un
+ * tinte del color de marca. Acá son sólo un trazo: la marca no compite con
+ * el CTA por atención.
+ */
+[data-style='minimal'] .icon-badge {
+  background: transparent;
+  border: var(--border-w) solid var(--c-border);
+  color: var(--c-text);
+}
+
+/* El botón secundario también queda en tinta neutra — el primary es
+   exclusivo del CTA principal. */
+[data-style='minimal'] .btn-outline {
+  color: var(--c-text);
+  border-color: var(--c-border);
+}
+
+[data-style='minimal'] .btn-outline:hover {
+  background: var(--c-surface);
+}
+
+/*
+ * Interacción más aquietada: nada de elevación ni brillo, sólo un cambio
+ * sutil de opacidad — coherente con "sin sombras, sin adornos". No hace
+ * falta un override para prefers-reduced-motion acá: la opacidad no es
+ * movimiento, y base.css ya vuelve instantánea la transición para quien
+ * lo pidió (transition-duration a 0.01ms de forma global).
+ */
+[data-style='minimal'] .btn:hover {
+  filter: none;
+  transform: none;
+  opacity: 0.82;
+}

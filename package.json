@@ -1,0 +1,25 @@
+{
+  "name": "client-seven-coffee",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "predev": "generate-theme",
+    "dev": "next dev",
+    "prebuild": "generate-theme",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.3.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^3.23.8",
+    "@tuempresa/landing-base": "file:./packages/landing-base"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.0"
+  }
+}
